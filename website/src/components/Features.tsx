@@ -28,7 +28,7 @@ const features = [
   },
   {
     title: "Zero-Config Magic Mode",
-    description: "Automatically translate full DOM trees, toggle RTL layout, and inject crisp Google Noto Nastaliq Urdu typography.",
+    description: "Translate whole sites, single sections (`sectionButtons`), or individual lines (`lineButtons`) with Noto Nastaliq Urdu typography.",
     icon: Layers,
   },
 ]
@@ -36,7 +36,7 @@ const features = [
 export default function Features() {
   return (
     <section className="py-20 bg-muted/30">
-      <div className="container mx-auto px-4">
+      <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
         <div className="text-center mb-16">
           <span className="inline-block px-3 py-1 rounded-full bg-[#1e3a8a]/60 border border-[#1e3a8a] text-[#93c5fd] text-xs font-semibold uppercase tracking-widest mb-4">
             Capabilities
@@ -47,7 +47,7 @@ export default function Features() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {features.map((feature, i) => (
             <div 
               key={i}

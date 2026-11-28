@@ -28,7 +28,7 @@ module.exports = function withUrduMagic(nextConfig = {}) {
             cacheGroups: {
               ...config.optimization?.splitChunks?.cacheGroups,
               urduDictionary: {
-                test: /english-urdu-dictionary\.json/,
+                test: /english-urdu-dictionary-flat\.json/,
                 name: 'urdu-dictionary',
                 chunks: 'async', // Only load when needed
                 priority: 10,

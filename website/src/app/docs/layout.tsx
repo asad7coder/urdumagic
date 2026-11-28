@@ -18,12 +18,12 @@ export default function DocsLayout({
       </div>
 
       <Navbar />
-      <div className="container relative z-10 flex-1 items-start md:grid md:grid-cols-[220px_minmax(0,1fr)] md:gap-6 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-10 pt-16">
-        <aside className="sticky top-16 z-30 hidden h-[calc(100vh-4rem)] w-full shrink-0 overflow-y-auto border-r border-border/50 bg-background/50 backdrop-blur-xl md:block">
-          <DocsSidebar className="py-6 pr-4" />
+      <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex-1 items-start md:grid md:grid-cols-[240px_minmax(0,1fr)] lg:grid-cols-[260px_minmax(0,1fr)] md:gap-6 lg:gap-10 pt-16">
+        <aside data-no-translate className="sticky top-16 z-30 hidden h-[calc(100vh-4rem)] w-full shrink-0 overflow-y-auto border-r border-border/60 bg-background/60 backdrop-blur-xl md:block">
+          <DocsSidebar className="py-6 px-3" />
         </aside>
-        <main className="relative py-6 lg:gap-10 lg:py-8 xl:grid xl:grid-cols-[1fr_240px]">
-          <div className="mx-auto w-full min-w-0 max-w-3xl">
+        <main className="relative py-8 pb-24 lg:gap-10 xl:grid xl:grid-cols-[1fr_240px]">
+          <div className="mx-auto w-full min-w-0 max-w-4xl px-1 sm:px-4">
             {children}
           </div>
           <div className="hidden text-sm xl:block">

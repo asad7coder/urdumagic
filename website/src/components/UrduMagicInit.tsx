@@ -237,6 +237,15 @@ export default function UrduMagicInit() {
       strategy: "offline",
       collectMissingWords: true,
       persistMissingWords: true,
+      lineButtons: {
+        enabled: true,
+        mode: "bilingual",
+        targetLang: "ur",
+      },
+      sectionButtons: {
+        enabled: true,
+        targetLang: "ur",
+      },
       performance: {
         debounceMs: 300,
         cacheTTL: 86400000

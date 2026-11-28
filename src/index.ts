@@ -56,7 +56,7 @@ export class UrduMagic {
     const isBrowser = typeof document !== 'undefined';
 
     // Lazy load dictionary
-    void getDictionaryAsync();
+    const dictReady = getDictionaryAsync().then(() => undefined);
 
     if (!config.modes.includes(config.defaultLang)) {
       throw new Error('UrduMagicConfig.defaultLang must be included in modes');
@@ -73,6 +73,10 @@ export class UrduMagic {
       magic = createMagicDom(document, {
         debounceMs: config.performance?.debounceMs ?? config.magicMode?.debounceMs ?? 300,
         translate: (text, targetLang) => managed.translate(text, targetLang),
+        loadRemoteFont: config.loadRemoteFont,
+        rootSelector: config.magicMode?.selector,
+        lineButtons: config.lineButtons,
+        sectionButtons: config.sectionButtons,
       });
     }
 
@@ -98,6 +102,7 @@ export class UrduMagic {
         });
 
     const instance: UrduMagicInstance = {
+      ready: dictReady,
       destroy(): void {
         if (isBrowser) {
           magic?.destroy();
@@ -119,6 +124,22 @@ export class UrduMagic {
 
       translate(text: string, targetLang: 'ur' | 'en' | 'roman'): Promise<string> {
         return managed.translate(text, targetLang);
+      },
+
+      async translateSection(target: string | Element, lang: LangMode): Promise<void> {
+        if (isBrowser && magic) {
+          await magic.translateSection(target, lang);
+        }
+      },
+
+      async translateLine(
+        target: string | Element,
+        lang: LangMode,
+        mode: 'replace' | 'bilingual' = 'replace',
+      ): Promise<void> {
+        if (isBrowser && magic) {
+          await magic.translateLine(target, lang, mode);
+        }
       },
 
       toRoman(text: string): string {
@@ -179,7 +200,7 @@ export class UrduMagic {
     if (hasUrduChars) {
       if (targetLang === 'roman') return toRomanImpl(text);
       if (targetLang === 'ur') return text;
-      return text; // en
+      return EnglishEngine.translateToEnglish(text);
     } else {
       // Assume English, translate to Urdu
       if (targetLang === 'ur') return EnglishEngine.translateToUrdu(text);

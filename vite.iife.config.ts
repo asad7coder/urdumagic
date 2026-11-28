@@ -12,7 +12,7 @@ export default defineConfig({
     },
     emptyOutDir: false,
     sourcemap: true,
-    minify: false,
+    minify: 'esbuild',
     outDir: 'dist',
   },
 });

@@ -3,24 +3,24 @@
 import { ArrowRight, Check, Rocket, Zap } from "lucide-react"
 import Link from "next/link"
 import HeroDemo from "./HeroDemo"
+import { useNpmDownloads } from "./NpmDownloadsBadge"
 
 const BADGES = [
   { label: "Roman ↔ Urdu", isTechnical: false },
   { label: "English → Urdu", isTechnical: false },
+  { label: "Section & Line Mode", isTechnical: false },
   { label: "10K+ Dictionary", isTechnical: true },
   { label: "Next.js & SSR", isTechnical: true },
   { label: "React Hooks", isTechnical: true },
   { label: "Offline First", isTechnical: false },
-  { label: "RTL Ready", isTechnical: true },
   { label: "TypeScript", isTechnical: true },
-  { label: "MIT License", isTechnical: true },
 ]
 
 const STATS = [
   { value: "16 KB", label: "Core Library" },
   { value: "10,000+", label: "Dictionary Entries" },
   { value: "100%", label: "Offline First" },
-  { value: "v0.4.0", label: "Latest Release" },
+  { value: "v0.5.0", label: "Latest Release" },
 ]
 
 const SHOWCASES = [
@@ -30,8 +30,10 @@ const SHOWCASES = [
 ]
 
 export default function Hero() {
+  const downloads = useNpmDownloads()
+
   return (
-    <section className="relative min-h-screen flex flex-col items-center justify-center pt-20 pb-20 overflow-hidden bg-gradient-to-b from-[#0f172a] to-[#1e3a5f]">
+    <div className="relative min-h-screen pt-16 overflow-hidden bg-gradient-to-b from-[#0f172a] to-[#1e3a5f]">
       {/* Background Decor */}
       <div className="absolute inset-0 bg-dot-pattern opacity-[0.04] pointer-events-none" />
 
@@ -39,20 +41,19 @@ export default function Hero() {
       <div className="absolute top-[-100px] left-[-100px] w-[500px] h-[500px] bg-[#d97706] opacity-[0.12] blur-[120px] rounded-full pointer-events-none" />
       <div className="absolute bottom-[-150px] right-[-100px] w-[600px] h-[600px] bg-[#1e3a8f] opacity-[0.3] blur-[150px] rounded-full pointer-events-none" />
 
-      <div className="container mx-auto px-4 relative z-10">
-        <div className="flex flex-col items-center text-center max-w-4xl mx-auto">
+      <section className="relative z-10 py-12 md:py-16">
+        <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+          <div className="flex flex-col items-center text-center max-w-5xl mx-auto">
 
           {/* Version Badge */}
           <div dir="ltr" className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-white/90 text-sm font-medium mb-8 animate-in fade-in slide-in-from-bottom-3 duration-700">
             <Rocket className="w-3.5 h-3.5 text-[#f59e0b]" />
-            <span><span data-no-translate className="bidi-isolate">v0.4.0</span> is now available</span>
+            <span><span data-no-translate className="bidi-isolate">v0.5.0</span> — Now with Section &amp; Line-Wise Translation</span>
           </div>
 
           {/* Heading */}
-          <h1 className="mb-6 animate-in fade-in slide-in-from-bottom-4 duration-700 delay-100">
-            <span className="block text-4xl md:text-5xl lg:text-6xl font-extrabold text-white leading-tight">
-              Add <span data-no-translate className="bidi-isolate">UrduMagic</span> to your website
-            </span>
+          <h1 className="mb-6 text-4xl md:text-5xl lg:text-6xl font-extrabold text-white leading-tight animate-in fade-in slide-in-from-bottom-4 duration-700 delay-100">
+            Add <span data-no-translate className="bidi-isolate">UrduMagic</span> to your website
           </h1>
 
           {/* Subtitle */}
@@ -120,7 +121,7 @@ export default function Hero() {
           <HeroDemo />
 
           {/* Showcase Strip */}
-          <div dir="ltr" className="grid grid-cols-1 md:grid-cols-3 gap-4 w-full max-w-4xl mt-12 animate-in fade-in slide-in-from-bottom-10 duration-700 delay-500">
+          <div dir="ltr" className="grid grid-cols-1 md:grid-cols-3 gap-5 w-full max-w-6xl mt-12 animate-in fade-in slide-in-from-bottom-10 duration-700 delay-500">
             {SHOWCASES.map((item, i) => (
               <div
                 key={i}
@@ -142,17 +143,24 @@ export default function Hero() {
           </div>
 
           {/* Stats Bar */}
-          <div dir="ltr" className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-12 mt-16 w-full max-w-3xl animate-in fade-in duration-700 delay-600">
+          <div dir="ltr" className="grid grid-cols-2 md:grid-cols-5 gap-6 md:gap-8 mt-16 w-full max-w-5xl animate-in fade-in duration-700 delay-600">
             {STATS.map((stat) => (
               <div key={stat.label} className="text-center">
                 <div data-no-translate className="bidi-isolate text-3xl md:text-4xl font-bold text-[#f59e0b] mb-1">{stat.value}</div>
                 <div className="text-xs text-white/45 uppercase tracking-widest leading-tight">{stat.label}</div>
               </div>
             ))}
+            <div className="text-center col-span-2 md:col-span-1">
+              <div data-no-translate className="bidi-isolate text-3xl md:text-4xl font-bold text-[#f59e0b] mb-1">
+                {downloads !== null ? downloads.toLocaleString() : "—"}
+              </div>
+              <div className="text-xs text-white/45 uppercase tracking-widest leading-tight">npm Downloads</div>
+            </div>
           </div>
 
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   )
 }

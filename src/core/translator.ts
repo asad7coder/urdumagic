@@ -85,16 +85,25 @@ export function createManagedTranslator(config: UrduMagicConfig): ManagedTransla
     // If the result differs from the input, a real translation was found.
     // If it's the same, the word is unknown — return it unchanged (LOSSLESS).
     if (targetLang === 'ur' || targetLang === 'roman') {
+      const trimmedInput = text.trim();
       const translation = targetLang === 'ur'
-        ? EnglishEngine.translateToUrdu(normalizedText, onMissing)
-        : EnglishEngine.translateToRoman(normalizedText, onMissing);
+        ? EnglishEngine.translateToUrdu(text, onMissing)
+        : EnglishEngine.translateToRoman(text, onMissing);
 
-      if (translation && translation !== normalizedText) {
+      if (translation && translation !== trimmedInput && translation !== normalizedText) {
         // Known word — return the translated result
         return translation;
       }
       // Unknown word — preserve original text (no [?], no corruption)
       return text;
+    }
+
+    // Reverse Urdu -> English offline lookup
+    if (targetLang === 'en' && /[\u0600-\u06FF]/.test(text)) {
+      const reversed = EnglishEngine.translateToEnglish(text);
+      if (reversed && reversed !== text.trim()) {
+        return reversed;
+      }
     }
 
     // 2. Memory Cache (for 'en' reverse direction)

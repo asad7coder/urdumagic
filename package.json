@@ -1,7 +1,7 @@
 {
   "name": "urdumagic",
-  "version": "0.4.0",
-  "description": "Lightweight TypeScript library for English, Urdu, and Roman Urdu on the web",
+  "version": "0.5.0",
+  "description": "Zero-config, 100% offline JavaScript & TypeScript library for English, Urdu script, and Roman Urdu whole-site, section-only, and line-by-line translation, transliteration, and RTL layout (Next.js & React ready).",
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",
@@ -14,7 +14,8 @@
       "import": "./dist/next/index.js",
       "require": "./dist/next/plugin.js"
     },
-    "./react-server": "./dist/server/react-server.js"
+    "./react-server": "./dist/server/react-server.js",
+    "./packs": "./dist/packs.js"
   },
   "files": [
     "dist",
@@ -27,22 +28,36 @@
     "test": "vitest",
     "test:run": "vitest run",
     "prepublishOnly": "npm run test:run && npm run build",
-    "demo": "npm run build && npx --yes http-server ./demo -p 3000"
+    "demo": "npm run build && npx --yes http-server ./demo -p 3000",
+    "dict:merge": "node scripts/merge-dictionary.mjs"
   },
   "keywords": [
+    "urdumagic",
     "urdu",
     "roman-urdu",
+    "urdu-script",
+    "english-to-urdu",
+    "roman-urdu-to-urdu",
     "transliteration",
     "translation",
-    "pakistan",
+    "offline-translation",
     "rtl",
-    "i18n"
+    "nastaliq",
+    "i18n",
+    "nextjs",
+    "react",
+    "typescript",
+    "pakistan"
   ],
   "author": "Muhammad Asad",
   "license": "MIT",
+  "homepage": "https://urdumagic.vercel.app",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/muhammadasad/urdumagic.git"
+    "url": "git+https://github.com/asad7coder/urdumagic.git"
+  },
+  "bugs": {
+    "url": "https://github.com/asad7coder/urdumagic/issues"
   },
   "engines": {
     "node": ">=18"

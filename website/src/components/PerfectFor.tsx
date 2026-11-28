@@ -63,7 +63,7 @@ const USE_CASES = [
 export default function PerfectFor() {
   return (
     <section className="py-20 bg-gradient-to-b from-[#0f172a] to-[#0f1f3a]">
-      <div className="container mx-auto px-4 max-w-5xl">
+      <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
         <div className="text-center mb-12">
           <span className="inline-block px-3 py-1 rounded-full bg-[#1e3a8a]/60 border border-[#1e3a8a] text-[#93c5fd] text-xs font-semibold uppercase tracking-widest mb-4">
             Perfect For

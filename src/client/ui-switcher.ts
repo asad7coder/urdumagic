@@ -72,36 +72,36 @@ export function createLanguageSwitcher(
     style.textContent = `
 #urdumagic-switcher {
   position: fixed;
-  top: 80px;
-  right: 20px;
+  bottom: 24px;
+  right: 24px;
   z-index: 2147483646;
   font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
 }
 #urdumagic-switcher .urdumagic-switcher-bar {
   display: flex;
-  gap: 8px;
-  padding: 8px;
-  background: rgba(15, 23, 42, 0.8);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 20px;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+  gap: 6px;
+  padding: 6px;
+  background: rgba(15, 23, 42, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
 }
 #urdumagic-switcher .urdumagic-switcher-btn {
-  min-width: 60px;
-  height: 40px;
-  padding: 0 20px;
-  border-radius: 14px;
+  min-width: 52px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 11px;
   border: 1px solid transparent;
   background: transparent;
   cursor: pointer;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(255, 255, 255, 0.7);
   transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
 }
 #urdumagic-switcher .urdumagic-switcher-btn:hover {
   background: rgba(255, 255, 255, 0.05);

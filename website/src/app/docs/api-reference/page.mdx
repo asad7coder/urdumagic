@@ -178,6 +178,34 @@ console.log(missing);`}
 />
 
 <MethodCard
+  name="app.translateSection"
+  badge="Section Mode"
+  signature="app.translateSection(target: string | Element, lang: 'en' | 'ur' | 'roman'): Promise<void>"
+  returns="Promise<void>"
+  description="Translates only the targeted section or element and applies RTL only to that container without flipping the rest of the website."
+  parameters={[
+    { name: "target", type: "string | Element", description: "CSS selector or DOM element to translate." },
+    { name: "lang", type: "'en' | 'ur' | 'roman'", description: "Target language mode." }
+  ]}
+  example={`await app.translateSection('#article-body', 'ur');
+// Rest of the page stays English & LTR`}
+/>
+
+<MethodCard
+  name="app.translateLine"
+  badge="Line Mode"
+  signature="app.translateLine(target: string | Element, lang: 'en' | 'ur' | 'roman', mode?: 'replace' | 'bilingual'): Promise<void>"
+  returns="Promise<void>"
+  description="Translates a single heading or paragraph in place ('replace') or renders Urdu underneath the English text ('bilingual')."
+  parameters={[
+    { name: "target", type: "string | Element", description: "CSS selector or DOM element." },
+    { name: "lang", type: "'en' | 'ur' | 'roman'", description: "Target language mode." },
+    { name: "mode", type: "'replace' | 'bilingual'", description: "Display mode.", optional: true }
+  ]}
+  example={`await app.translateLine('#intro', 'ur', 'bilingual');`}
+/>
+
+<MethodCard
   name="app.destroy"
   badge="Cleanup"
   signature="app.destroy(): void"
@@ -200,6 +228,9 @@ Configuration object accepted by `UrduMagic.init(config)` and `<UrduMagicProvide
 | `strategy` | `'offline'` | `'offline'` | No | Translation execution strategy (offline-first). |
 | `performance` | `PerformanceConfig` | `{ debounceMs: 300 }` | No | Controls DOM mutation debounce timing and LRU cache sizes. |
 | `security` | `SecurityConfig` | `{ sanitizeHtml: true }` | No | XSS sanitization and prototype pollution protection. |
+| `loadRemoteFont` | `boolean` | `true` | No | Inject Google Fonts `Noto Nastaliq Urdu` stylesheet in Urdu mode. Set `false` for strict offline/self-hosted apps. |
+| `lineButtons` | `boolean \| LineButtonsConfig` | `false` | No | Attach an inline translate button to headings and paragraphs for line-wise translation. |
+| `sectionButtons` | `boolean \| SectionButtonsConfig` | `false` | No | Attach a top-right translate button to `<section>` / `<article>` blocks for section-only translation. |
 | `onLangSwitch` | `(lang: LangMode) => void` | `undefined` | No | Callback invoked whenever the user switches languages. |
 
 ---

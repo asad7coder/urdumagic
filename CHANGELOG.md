@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.0] - 2026-11-28
+
+### Added
+- **Section-Only & Line-Wise Translation**: Added `translateSection()`, `translateLine()` (`replace` and `bilingual` modes), `lineButtons`, and `sectionButtons` for granular translation without flipping the entire page.
+- **Domain Dictionary Packs**: Added `urdumagic/packs` subpath export (`UI_PACK`, `ECOMMERCE_PACK`, `ERRORS_PACK`).
+- **Morphological Suffix Fallback**: Automatic stemming for plurals (`-s`, `-es`, `-ies`), verb inflections (`-ing`, `-ed`, `-ied`), and adverbs/comparatives (`-ly`, `-er`, `-est`).
+- **Reverse Urdu → English Lookup**: Added `lookupUrduToEnglish` and `EnglishEngine.translateToEnglish()` wired into `autoTranslate(..., 'en')`.
+- **Config & Readiness**: Added `loadRemoteFont` option in `UrduMagicConfig` and `instance.ready` promise.
+
+### Improved
+- **WeakMap DOM Walker**: Replaced `<span data-original-text>` wrappers with `WeakMap` tracking and added `placeholder`, `alt`, `title`, and `aria-label` attribute translation.
+- **Build & Packaging**: Minified `dist/urdumagic.js` CDN bundle, fixed `next/plugin.js` splitChunks regex, and resolved `next/server` DTS build warnings.
+
 ## [0.4.0] - 2026-09-25
 
 ### Added

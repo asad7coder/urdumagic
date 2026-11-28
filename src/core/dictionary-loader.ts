@@ -4,11 +4,28 @@
  */
 
 let cachedDict: Map<string, string> | null = null;
+let reverseDict: Map<string, string> | null = null;
 let baseDictLoaded = false;
 const customDict = new Map<string, string>();
 
 function normalizeKey(text: string): string {
   return text.toLowerCase().trim()
+}
+
+function ensureReverseMap(): Map<string, string> {
+  if (!reverseDict) {
+    reverseDict = new Map<string, string>();
+  }
+  return reverseDict;
+}
+
+function setReverseEntry(urdu: string, english: string, overwrite = false): void {
+  const rev = ensureReverseMap();
+  const nu = urdu.trim();
+  if (!nu) return;
+  if (overwrite || !rev.has(nu)) {
+    rev.set(nu, english);
+  }
 }
 
 // ── Dictionary-update listeners ───────────────────────────────────────────────
@@ -62,10 +79,12 @@ export function getDictionarySync(): Map<string, string> {
     if (!dict.has(nk)) {
       dict.set(nk, value);
     }
+    setReverseEntry(value, nk);
   }
   // Re-apply custom extensions to ensure they take precedence
   for (const [key, value] of customDict.entries()) {
     dict.set(key, value);
+    setReverseEntry(value, key, true);
   }
   baseDictLoaded = true;
   return dict;
@@ -83,10 +102,12 @@ export async function getDictionaryAsync(): Promise<Map<string, string>> {
       if (!dict.has(nk)) {
         dict.set(nk, value);
       }
+      setReverseEntry(value, nk);
     }
     // Re-apply custom extensions to ensure they take precedence
     for (const [key, value] of customDict.entries()) {
       dict.set(key, value);
+      setReverseEntry(value, key, true);
     }
     baseDictLoaded = true;
   } catch (e) {
@@ -120,6 +141,22 @@ export function lookupWord(text: string): string | undefined {
 }
 
 /**
+ * Looks up an Urdu script phrase or word in the reverse index to find its English equivalent.
+ */
+export function lookupUrduToEnglish(urduText: string): string | undefined {
+  const nu = urduText.trim();
+  if (!nu) return undefined;
+  if (!baseDictLoaded) {
+    try {
+      getDictionarySync();
+    } catch {
+      // In browser, async loader will populate base dictionary
+    }
+  }
+  return reverseDict?.get(nu);
+}
+
+/**
  * Extends the default dictionary with custom words.
  * Notifies all active listeners so they can invalidate caches and
  * remove newly-covered words from the missing-word collector.
@@ -132,6 +169,7 @@ export function extendDictionary(words: Record<string, string>) {
     const nk = normalizeKey(key)
     customDict.set(nk, value)
     dict.set(nk, value)
+    setReverseEntry(value, nk, true)
     normalizedWords.push(nk)
   }
 

@@ -9,6 +9,8 @@
 
 **UrduMagic** is a high-performance, enterprise-grade JavaScript library for **100% Offline Whole-Site Translation**.
 
+🌐 **Documentation & Live Playground:** [https://urdumagic.vercel.app](https://urdumagic.vercel.app)
+
 It instantly transforms your entire website into **Urdu script**, **Roman Urdu**, or **English** with zero configuration. Powered by a massive **10,000+ entry offline dictionary**, it provides blazingly fast, context-accurate translations without the latency of network calls, API keys, or privacy concerns.
 
 ---
@@ -45,7 +47,7 @@ npm install urdumagic
 ### CDN
 
 ```html
-<script src="https://unpkg.com/urdumagic/dist/urdumagic.umd.js"></script>
+<script src="https://unpkg.com/urdumagic/dist/urdumagic.js"></script>
 ```
 
 ---

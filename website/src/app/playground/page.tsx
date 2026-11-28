@@ -7,8 +7,11 @@ import { Button } from "@/components/ui/button"
 import { ArrowRightLeft, Sparkles, Trash2, Info } from "lucide-react"
 
 export default function Playground() {
+  const [mode, setMode] = useState<"transliterate" | "english">("transliterate")
   const [input, setInput] = useState("salam, kya hal hai aap ka?")
   const [output, setOutput] = useState("")
+  const [romanOutput, setRomanOutput] = useState("")
+  const [confidence, setConfidence] = useState<"full" | "partial" | "none" | "">("")
   const [detected, setDetected] = useState("")
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const [lib, setLib] = useState<any>(null)
@@ -27,13 +30,32 @@ export default function Playground() {
   // Auto-convert with debounce
   useEffect(() => {
     if (!lib) return
-    const timer = setTimeout(() => {
-      const urdu = lib.toUrdu(input)
-      setOutput(urdu)
-      setDetected(lib.detectScript(input))
+    const timer = setTimeout(async () => {
+      if (mode === "english") {
+        const res = lib.fromEnglish(input)
+        setOutput(res.urdu)
+        setRomanOutput(res.roman)
+        setConfidence(res.confidence)
+        setDetected(lib.detectScript(input))
+      } else {
+        const urdu = lib.toUrdu(input)
+        setOutput(urdu)
+        setRomanOutput("")
+        setConfidence("")
+        setDetected(lib.detectScript(input))
+      }
     }, 300)
     return () => clearTimeout(timer)
-  }, [input, lib])
+  }, [input, lib, mode])
+
+  const switchMode = (nextMode: "transliterate" | "english") => {
+    setMode(nextMode)
+    if (nextMode === "english") {
+      setInput("Welcome to UrduMagic, how are you?")
+    } else {
+      setInput("salam, kya hal hai aap ka?")
+    }
+  }
 
   const toUrdu = () => {
     if (!lib) return
@@ -66,7 +88,24 @@ export default function Playground() {
               <span>Real-time Transliteration</span>
             </div>
             <h1 className="text-4xl font-bold mb-4">Interactive Playground</h1>
-            <p className="text-muted-foreground text-balance">Experiment with UrduMagic&apos;s offline transliteration and detection engine.</p>
+            <p className="text-muted-foreground text-balance">Experiment with UrduMagic&apos;s offline translation, transliteration, and detection engine.</p>
+
+            <div className="inline-flex rounded-xl border bg-muted/40 p-1 mt-6">
+              <button
+                type="button"
+                onClick={() => switchMode("transliterate")}
+                className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${mode === "transliterate" ? "bg-background shadow-sm text-foreground" : "text-muted-foreground hover:text-foreground"}`}
+              >
+                Roman ↔ Urdu Transliteration
+              </button>
+              <button
+                type="button"
+                onClick={() => switchMode("english")}
+                className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${mode === "english" ? "bg-background shadow-sm text-foreground" : "text-muted-foreground hover:text-foreground"}`}
+              >
+                English → Urdu Dictionary
+              </button>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
@@ -90,9 +129,16 @@ export default function Playground() {
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <span className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">Output (Urdu Script)</span>
-                <div className="flex items-center gap-2 text-xs bg-primary/10 text-primary px-2 py-1 rounded">
-                  <Info className="w-3 h-3" />
-                  <span>Detected: {detected || "None"}</span>
+                <div className="flex items-center gap-2">
+                  {confidence && (
+                    <span className="text-xs bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 px-2 py-1 rounded font-medium">
+                      Confidence: {confidence}
+                    </span>
+                  )}
+                  <div className="flex items-center gap-2 text-xs bg-primary/10 text-primary px-2 py-1 rounded">
+                    <Info className="w-3 h-3" />
+                    <span>Detected: {detected || "None"}</span>
+                  </div>
                 </div>
               </div>
               <div 
@@ -101,6 +147,12 @@ export default function Playground() {
               >
                 {output || "اردو متن یہاں ظاہر ہوگا..."}
               </div>
+              {mode === "english" && romanOutput && (
+                <div className="p-4 rounded-xl border bg-muted/30">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground block mb-1">Roman Urdu</span>
+                  <p className="text-base font-medium">{romanOutput}</p>
+                </div>
+              )}
             </div>
           </div>
 

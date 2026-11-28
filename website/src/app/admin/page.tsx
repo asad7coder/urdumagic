@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react"
 import { UrduMagic } from "urdumagic"
-import { Download, Trash2, Loader2 } from "lucide-react"
+import { Download, Trash2, Loader2, Copy, Check } from "lucide-react"
 import Link from "next/link"
 
 interface MissingWord {
@@ -13,34 +13,57 @@ interface MissingWord {
 export default function AdminDashboard() {
   const [missingWords, setMissingWords] = useState<MissingWord[]>([])
   const [isLoading, setIsLoading] = useState(true)
+  const [copied, setCopied] = useState(false)
 
   useEffect(() => {
     let retryCount = 0
     const maxRetries = 10
-    
+    let timerId: ReturnType<typeof setTimeout> | undefined
+    let cancelled = false
+
     const tryLoad = () => {
+      if (cancelled) return
       try {
         const instance = UrduMagic.getInstance()
         if (instance) {
           const words = instance.getMissingWords()
           setMissingWords(words.sort((a, b) => b.count - a.count))
           setIsLoading(false)
-          return // Success, stop retrying
+          return
         }
       } catch {
         // Not initialized yet
-        if (retryCount < maxRetries) {
-          retryCount++
-          setTimeout(tryLoad, 500)
-        } else {
-          console.error("UrduMagic failed to initialize after 5 seconds")
-          setIsLoading(false)
-        }
+      }
+
+      if (retryCount < maxRetries) {
+        retryCount++
+        timerId = setTimeout(tryLoad, 500)
+      } else {
+        setIsLoading(false)
       }
     }
 
     tryLoad()
+    return () => {
+      cancelled = true
+      if (timerId) clearTimeout(timerId)
+    }
   }, [])
+
+  const handleCopySnippet = async () => {
+    if (missingWords.length === 0) return
+    const entries = missingWords
+      .map((w) => `  ${JSON.stringify(w.word)}: "",`)
+      .join("\n")
+    const snippet = `extendDictionary({\n${entries}\n});`
+    try {
+      await navigator.clipboard.writeText(snippet)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
+    } catch (e) {
+      console.error("Copy failed", e)
+    }
+  }
 
   const handleExport = () => {
     try {
@@ -96,6 +119,14 @@ export default function AdminDashboard() {
           </div>
           
           <div className="flex items-center gap-3">
+            <button
+              onClick={handleCopySnippet}
+              disabled={missingWords.length === 0}
+              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-neutral-700 bg-white border border-neutral-200 hover:bg-neutral-100 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed dark:bg-neutral-900 dark:text-neutral-200 dark:border-neutral-800 dark:hover:bg-neutral-800"
+            >
+              {copied ? <Check className="w-4 h-4 text-green-600" /> : <Copy className="w-4 h-4" />}
+              {copied ? "Copied!" : "Copy extendDictionary"}
+            </button>
             <button
               onClick={handleClear}
               disabled={missingWords.length === 0}

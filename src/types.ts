@@ -37,6 +37,8 @@ export interface TranslationStrategy {
   name: string;
   translate(text: string, targetLang: 'ur' | 'en' | 'roman'): Promise<string>;
   translateBatch?(texts: string[], targetLang: 'ur' | 'en' | 'roman'): Promise<string[]>;
+  translateSection?(target: string | Element, lang: LangMode): Promise<void>;
+  translateLine?(target: string | Element, lang: LangMode, mode?: 'replace' | 'bilingual'): Promise<void>;
   isAvailable?(): Promise<boolean>;
   getQuota?(): Promise<QuotaInfo | null>;
   getRateLimit?(): Promise<RateLimitInfo | null>;
@@ -123,6 +125,24 @@ export interface MonitoringConfig {
   healthCheckInterval?: number;
 }
 
+export interface LineButtonsConfig {
+  enabled?: boolean;
+  /** CSS selector for elements that get an inline translate button. @default 'h1, h2, h3, h4, p' */
+  selector?: string;
+  /** 'bilingual' shows Urdu below English; 'replace' swaps text in place. @default 'bilingual' */
+  mode?: 'replace' | 'bilingual';
+  /** Target language when clicking the inline button. @default 'ur' */
+  targetLang?: 'ur' | 'roman';
+}
+
+export interface SectionButtonsConfig {
+  enabled?: boolean;
+  /** CSS selector for sections that get a section-level translate button. @default 'section, article, [data-urdu-section]' */
+  selector?: string;
+  /** Target language when clicking the section button. @default 'ur' */
+  targetLang?: 'ur' | 'roman';
+}
+
 /**
  * Complete UrduMagic configuration
  */
@@ -159,6 +179,23 @@ export interface UrduMagicConfig {
    */
   maxMissingWords?: number;
 
+  /**
+   * Whether to inject the Google Fonts stylesheet for Noto Nastaliq Urdu
+   * when switching to Urdu mode. Set to false for strict offline/self-hosted apps.
+   * @default true
+   */
+  loadRemoteFont?: boolean;
+
+  /**
+   * Show an inline translate button on each heading/paragraph for line-wise translation.
+   */
+  lineButtons?: boolean | LineButtonsConfig;
+
+  /**
+   * Show a section-level translate button on each section/article for section-by-section translation.
+   */
+  sectionButtons?: boolean | SectionButtonsConfig;
+
   onLangSwitch?: (lang: LangMode) => void;
   onTranslationStart?: (text: string, targetLang: string) => void;
   onTranslationComplete?: (original: string, translated: string, targetLang: string) => void;
@@ -193,10 +230,13 @@ export interface ManagedTranslator {
  * UrduMagic instance interface
  */
 export interface UrduMagicInstance {
+  ready?: Promise<void>;
   switchLang(lang: LangMode): void;
   getCurrentLang(): LangMode;
   translate(text: string, targetLang: 'ur' | 'en' | 'roman'): Promise<string>;
   translateBatch?(texts: string[], targetLang: 'ur' | 'en' | 'roman'): Promise<string[]>;
+  translateSection?(target: string | Element, lang: LangMode): Promise<void>;
+  translateLine?(target: string | Element, lang: LangMode, mode?: 'replace' | 'bilingual'): Promise<void>;
   toRoman(text: string): string;
   toUrdu(text: string): string;
   
