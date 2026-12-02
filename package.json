@@ -83,6 +83,11 @@
     "react-dom": ">=16"
   },
   "dependencies": {
-    "node-html-parser": "^7.1.0"
+    "node-html-parser": "^7.1.0",
+    "urdumagic": "^0.5.0"
+  },
+  "allowScripts": {
+    "esbuild@0.25.12": true,
+    "esbuild@0.21.5": true
   }
 }
